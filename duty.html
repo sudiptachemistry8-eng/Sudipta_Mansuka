@@ -3,219 +3,592 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mansuka L.N. High School (H.S.) - Invigilator Duty Chart 2026</title>
+  <meta name="theme-color" content="#312e81" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mansuka Duty" />
+  <title>Invigilator Duty & Academic Calendar 2026 | MANSUKA L. N. HIGH SCHOOL (H.S.)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <style>
     @media print {
-      .no-print { display: none !important; }
-      body { background: white !important; }
-      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen font-sans antialiased">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- Header -->
-  <header class="bg-gradient-to-r from-indigo-900 via-blue-900 to-indigo-800 text-white shadow-lg">
-    <div class="max-w-4xl mx-auto px-4 py-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div>
-          <p class="text-xs uppercase tracking-widest text-indigo-200 font-semibold">3rd Summative Evaluation – 2026</p>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">MANSUKA L. N. HIGH SCHOOL (H.S.)</h1>
-          <p class="text-sm text-indigo-100 mt-0.5">Invigilator Duty Chart &bull; Time: <span class="font-semibold text-amber-300">11:30 AM to 02:30 PM</span></p>
+  <!-- Toast Notification Box -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Install / Save App Guide Modal -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Install App on Phone</h3>
+            <p class="text-xs font-bengali text-slate-500">ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে সেভ করুন</p>
+          </div>
         </div>
-        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2 text-xs text-indigo-100 self-start sm:self-center">
-          <div><span class="font-semibold text-white">Exam Dates:</span> 30.11.26 – 10.12.26</div>
-          <div><span class="font-semibold text-white">Reliever Time:</span> 40 Minutes</div>
+        <button onclick="closeInstallModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Direct Install Button (Shown automatically when Chrome supports 1-tap PWA install) -->
+      <div id="pwa-direct-install-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-center space-y-2.5">
+        <p class="text-xs sm:text-sm font-semibold text-emerald-950 font-bengali">
+          এক ক্লিকেই আপনার ফোনে অ্যাপটি ইনস্টল করতে নিচের বাটনে ট্যাপ করুন:
+        </p>
+        <button onclick="triggerDirectPwaInstall()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Install App Now (এখনই ইনস্টল করুন)</span>
+        </button>
+      </div>
+
+      <!-- Manual Browser Steps -->
+      <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 space-y-2.5 text-xs sm:text-sm">
+        <div class="font-bold text-slate-800">Android (Chrome) Steps:</div>
+        <ol class="list-decimal list-inside space-y-1.5 text-slate-600 font-bengali">
+          <li>উপরে ডানদিকের কোণায় <strong>তিনটি ডট (⋮)</strong> মেনুতে ট্যাপ করুন।</li>
+          <li><strong>"Add to Home screen"</strong> অথবা <strong>"Install app"</strong> সিলেক্ট করুন।</li>
+          <li><strong>Add / Install</strong> চাপলেই ফোনের হোম স্ক্রিনে অ্যাপ আইকন চলে আসবে।</li>
+        </ol>
+        <div class="pt-2 border-t border-slate-200/80 font-bold text-slate-800">iPhone (Safari) Steps:</div>
+        <p class="text-slate-600 font-bengali">
+          নিচের <strong>Share (⍐)</strong> বাটনে ট্যাপ করে <strong>"Add to Home Screen"</strong> সিলেক্ট করুন।
+        </p>
+      </div>
+
+      <!-- Offline HTML File Download Option -->
+      <div class="pt-1 flex flex-col sm:flex-row gap-2">
+        <button onclick="downloadOfflineAppFile()" class="flex-1 py-2.5 px-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <span>Download Offline Copy (.html)</span>
+        </button>
+        <button onclick="closeInstallModal()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition-all">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Institutional Header -->
+  <header class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-900 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-5 sm:py-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-700/70 border border-indigo-500/40 text-indigo-100 text-xs font-medium mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>3rd Summative Evaluation & Academic Schedule – 2026</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+            MANSUKA L. N. HIGH SCHOOL (H.S.)
+          </h1>
+          <p class="text-indigo-200 text-xs sm:text-sm font-medium mt-0.5">
+            Invigilator Duty & Academic Calendar • <span class="font-bengali">পরীক্ষার ডিউটি ও একাডেমিক সূচি</span>
+          </p>
+        </div>
+
+        <!-- Exam Timing, Reliever Rule & App Download Button -->
+        <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-1.5 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15 font-semibold text-white">
+              <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span>11:30 AM – 02:30 PM</span>
+            </div>
+
+            <!-- App Install / Download Button -->
+            <button id="header-install-btn" onclick="handleInstallButtonClick()" class="no-print inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 px-3 py-1.5 rounded-lg font-extrabold shadow-sm transition-all cursor-pointer">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              <span id="header-install-label">Download App</span>
+            </button>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-200 px-2.5 py-1 rounded-lg border border-amber-300/30 font-medium">
+            <span>All Reliever Duty: <strong>40 Mins</strong></span>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-4xl mx-auto px-4 py-5 space-y-5">
-
-    <!-- Navigation Tabs -->
-    <div class="no-print flex bg-white p-1 rounded-xl shadow-sm border border-slate-200">
-      <button id="tab-my-duty" onclick="switchTab('my-duty')" class="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-indigo-600 text-white shadow">
-        My Duty (Teacher-wise)
-      </button>
-      <button id="tab-full-chart" onclick="switchTab('full-chart')" class="flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
-        Full Chart (Date-wise)
-      </button>
+  <!-- Primary Navigation Tabs -->
+  <div class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-4xl mx-auto px-4">
+      <nav class="flex gap-1.5 sm:gap-2 py-2 overflow-x-auto" aria-label="Views">
+        <button id="tab-teacher" onclick="switchTab('teacher')" class="flex-1 sm:flex-none shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+          <span>My Duty <span class="font-bengali font-normal opacity-90 hidden md:inline">(নিজের ডিউটি)</span></span>
+        </button>
+        <button id="tab-date" onclick="switchTab('date')" class="flex-1 sm:flex-none shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span>Full Chart <span class="font-bengali font-normal opacity-90 hidden md:inline">(তারিখ অনুযায়ী)</span></span>
+        </button>
+        <button id="tab-academic" onclick="switchTab('academic')" class="flex-1 sm:flex-none shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+          </svg>
+          <span>Academic <span class="font-bengali font-normal opacity-90">(একাডেমিক সূচি)</span></span>
+        </button>
+      </nav>
     </div>
+  </div>
 
-    <!-- SECTION 1: MY DUTY VIEW -->
-    <section id="view-my-duty" class="space-y-4">
-      
-      <!-- Teacher Selector Card -->
-      <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <label for="teacher-select" class="text-sm font-bold text-slate-700 flex items-center gap-2">
-            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-            Select or Search Your Initial:
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-6 space-y-5">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: TEACHER-WISE INDIVIDUAL DUTY VIEW                 -->
+    <!-- ========================================================= -->
+    <section id="view-teacher" class="space-y-5">
+
+      <!-- Teacher Selector & Search Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <label for="teacher-select" class="block text-sm font-bold text-slate-800">
+            Select Teacher Initials <span class="font-bengali font-medium text-slate-500">(আপনার নামের সংক্ষিপ্ত রূপ বেছে নিন)</span>
           </label>
-          <span id="saved-badge" class="hidden text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full font-medium">
-            ✓ Saved on this device
+          <span id="saved-badge" class="hidden inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Saved on this device
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <select id="teacher-select" onchange="selectTeacher(this.value)" class="w-full rounded-xl border-slate-300 border bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
-            <option value="">-- Choose Teacher Initial --</option>
-          </select>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <!-- Instant Filter Input -->
+          <div class="sm:col-span-5 relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="teacher-search"
+              placeholder="Type initials (e.g. S.SING, NP)..."
+              autocomplete="off"
+              class="w-full pl-10 pr-8 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase placeholder:normal-case placeholder:font-normal text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" title="Clear search" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
 
-          <div class="relative">
-            <input type="text" id="teacher-search" oninput="filterTeacherPills(this.value)" placeholder="Type initial (e.g. S.SING, NP, AKG)..." class="w-full rounded-xl border-slate-300 border bg-white pl-9 pr-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <!-- Dropdown Selector -->
+          <div class="sm:col-span-7 relative">
+            <select
+              id="teacher-select"
+              onchange="handleTeacherChange(this.value)"
+              class="w-full appearance-none pl-4 pr-10 py-3 bg-indigo-50/60 border border-indigo-200 rounded-xl text-sm sm:text-base font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer transition-all"
+            >
+              <option value="">-- Choose Your Initials (তালিকা থেকে বেছে নিন) --</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-indigo-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
           </div>
         </div>
 
-        <!-- Quick Tap Teacher Pills -->
-        <div id="teacher-pills" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pt-1"></div>
+        <!-- Quick Tap Chips -->
+        <div id="quick-chips-container" class="mt-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-500">Quick Tap Initials <span class="font-bengali">(দ্রুত বাছাই করুন)</span>:</span>
+            <span id="teacher-count-label" class="text-xs text-slate-400 font-medium">35 Teachers</span>
+          </div>
+          <div id="teacher-chips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1"></div>
+        </div>
       </div>
 
-      <!-- Selected Teacher Output -->
-      <div id="teacher-duty-container" class="hidden space-y-4">
-        
-        <!-- Today's / Next Duty Highlight Banner -->
-        <div id="today-banner" class="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl p-4 shadow-md flex items-center justify-between gap-3">
-          <div>
-            <p id="banner-label" class="text-xs uppercase font-bold tracking-wider text-amber-100">Upcoming Duty</p>
-            <h3 id="banner-title" class="text-lg font-extrabold mt-0.5">--</h3>
-            <p id="banner-sub" class="text-xs text-amber-50 mt-0.5">--</p>
-          </div>
-          <div class="bg-white/20 p-2.5 rounded-xl shrink-0">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-          </div>
+      <!-- Empty State Prompt -->
+      <div id="teacher-empty-state" class="bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300 shadow-sm">
+        <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+          </svg>
         </div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-800">Select Your Initials Above</h2>
+        <p class="text-sm text-slate-500 max-w-md mx-auto mt-1 font-bengali">
+          উপরের তালিকা থেকে আপনার নামের সংক্ষিপ্ত রূপ (Initials) বেছে নিলে ৩০.১১.২০২৬ থেকে ১০.১২.২০২৬ পর্যন্ত আপনার সমস্ত পরীক্ষার ডিউটি দেখা যাবে।
+        </p>
+      </div>
+
+      <!-- Selected Teacher Dashboard -->
+      <div id="teacher-dashboard" class="hidden space-y-5">
+
+        <!-- Today / Upcoming Exam Date Highlight Banner -->
+        <div id="upcoming-banner" class="rounded-2xl p-4 sm:p-5 border shadow-sm transition-all"></div>
 
         <!-- Phone Reminder Banner (1 Day Before + 15 Mins Before) -->
-        <div class="no-print bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="no-print bg-indigo-50/90 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-0.5">
             <div class="flex items-center gap-1.5 text-sm font-bold text-indigo-950">
-              <span>🔔 Automatic Phone Reminders</span>
+              <span>🔔 Phone Calendar Alerts (1 Day &amp; 15 Mins Before)</span>
             </div>
-            <p class="text-xs text-indigo-700">Get phone calendar alerts <span class="font-semibold">1 day before</span> &amp; <span class="font-semibold">15 mins before (11:15 AM)</span> each duty.</p>
+            <p class="text-xs text-indigo-800 font-bengali">
+              প্রতিটি ডিউটির <strong>১ দিন আগে</strong> ও <strong>১৫ মিনিট আগে (১১:১৫ AM)</strong> ফোনে অটোমেটিক রিমাইন্ডার পেতে সেভ করুন:
+            </p>
           </div>
-          <button onclick="downloadCalendarReminders()" class="shrink-0 inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-            Set Phone Reminders
+          <button onclick="downloadTeacherReminders()" class="shrink-0 inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span>Set Duty Reminders</span>
           </button>
         </div>
 
-        <!-- Reminder Confirmation Toast -->
-        <div id="reminder-toast" class="hidden no-print bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-4 py-3 text-xs font-medium">
-          ✅ Calendar file downloaded! Open the downloaded <span class="font-bold">.ics</span> file on your phone and tap <strong>"Add All / Save"</strong> to enable 1-day &amp; 15-minute alerts.
+        <!-- Reminder Confirmation Box -->
+        <div id="duty-reminder-help" class="hidden no-print bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-4 py-3 text-xs font-bengali">
+          ✅ আপনার ডিউটির ক্যালেন্ডার ফাইল (<strong>.ics</strong>) ডাউনলোড হয়েছে! ফোনের নোটিফিকেশন বার বা Downloads ফোল্ডার থেকে ফাইলটি ওপেন করে <strong>"Save / Add All"</strong> চাপলেই ১ দিন আগে এবং ১৫ মিনিট আগে রিমাইন্ডার সেট হয়ে যাবে।
         </div>
 
-        <!-- Teacher Summary Header & Actions -->
-        <div class="print-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <!-- Teacher Header + Action Buttons + Duty Summary Counters -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 print-shadow-none">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
-              <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Duty Schedule For</span>
-              <h2 id="display-teacher-name" class="text-2xl font-extrabold text-slate-900">--</h2>
-              <p id="duty-stats" class="text-xs text-slate-500 mt-1">--</p>
+              <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Invigilator Schedule</div>
+              <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2.5 mt-0.5">
+                <span id="selected-teacher-title">S.SING</span>
+                <span class="text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200">
+                  9 Exam Days
+                </span>
+              </h2>
             </div>
-            <div class="no-print flex flex-wrap gap-2">
-              <button onclick="shareOnWhatsApp()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                Share WhatsApp
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button onclick="shareOnWhatsApp()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Share WhatsApp</span>
               </button>
-              <button onclick="copyDutyText()" id="copy-btn" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
-                Copy Text
+              <button onclick="copyTeacherSchedule()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <span>Copy</span>
               </button>
-              <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
-                Print
+              <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                </svg>
+                <span>Print</span>
               </button>
             </div>
           </div>
 
-          <!-- Daily Duty Cards List -->
-          <div id="duty-cards-list" class="divide-y divide-slate-100 mt-2"></div>
+          <!-- Summary Stats Grid -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-4">
+            <div class="bg-blue-50/80 border border-blue-100 rounded-xl p-3 text-center">
+              <div id="stat-room" class="text-xl sm:text-2xl font-extrabold text-blue-700">0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-blue-900 mt-0.5">Room Duty</div>
+              <div class="text-[10px] text-blue-600 font-bengali">রুম ডিউটি</div>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-100 rounded-xl p-3 text-center">
+              <div id="stat-reliever" class="text-xl sm:text-2xl font-extrabold text-amber-700">0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-amber-900 mt-0.5">Reliever (40m)</div>
+              <div class="text-[10px] text-amber-600 font-bengali">রিলিভার ডিউটি</div>
+            </div>
+            <div class="bg-purple-50/80 border border-purple-100 rounded-xl p-3 text-center">
+              <div id="stat-reserve" class="text-xl sm:text-2xl font-extrabold text-purple-700">0</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-purple-900 mt-0.5">Reserve / Q.Set</div>
+              <div class="text-[10px] text-purple-600 font-bengali">রিজার্ভ ডিউটি</div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Empty State -->
-      <div id="empty-state" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
-        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+        <!-- Filter Toggle -->
+        <div class="flex items-center justify-between px-1 no-print">
+          <h3 class="text-sm font-bold text-slate-700">
+            Day-by-Day Schedule <span class="font-bengali font-normal text-slate-500">(তারিখ অনুযায়ী তালিকা)</span>
+          </h3>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-600 select-none">
+            <input type="checkbox" id="only-duty-toggle" onchange="renderTeacherCards()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+            <span>Hide Free Days</span>
+          </label>
         </div>
-        <h3 class="text-base font-bold text-slate-800">Select Your Initial Above</h3>
-        <p class="text-xs text-slate-500 max-w-sm mx-auto">Choose your name/initial from the dropdown or tap a badge above to view your Room Invigilation, Reliever, and Reserve duties.</p>
+
+        <!-- Chronological Cards List -->
+        <div id="duty-cards-list" class="space-y-3"></div>
+
       </div>
     </section>
 
-    <!-- SECTION 2: FULL DATE-WISE CHART -->
-    <section id="view-full-chart" class="hidden space-y-4">
-      <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="date-filter-pills"></div>
-        <button onclick="window.print()" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm">
-          Print Chart
-        </button>
+    <!-- ========================================================= -->
+    <!-- VIEW 2: FULL CHART / DATE-WISE COORDINATOR VIEW           -->
+    <!-- ========================================================= -->
+    <section id="view-date" class="hidden space-y-5">
+
+      <!-- Date Selector Pills -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">Select Exam Date <span class="font-bengali font-medium text-slate-500">(পরীক্ষার তারিখ বেছে নিন)</span></h2>
+            <p class="text-xs text-slate-500">Tap any date to see room-wise invigilators, relievers, and reserve teachers.</p>
+          </div>
+          <button onclick="window.print()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            <span>Print Date Chart</span>
+          </button>
+        </div>
+
+        <div id="date-pills" class="flex gap-2 overflow-x-auto pb-2"></div>
       </div>
 
-      <div id="full-chart-container" class="space-y-4"></div>
+      <div id="date-detail-container" class="space-y-4"></div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: ACADEMIC CALENDAR & POST-EXAM SCHEDULE            -->
+    <!-- ========================================================= -->
+    <section id="view-academic" class="hidden space-y-5">
+
+      <!-- Academic Header + Category Filter + Share/Print Actions -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 print-shadow-none">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <span>Academic Schedule • Updated: 27/11/2026</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+              Academic Calendar <span class="font-bengali font-bold text-indigo-950">(ডিসেম্বর ২০২৬ কর্মতালিকা)</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5 font-bengali">
+              ভর্তি প্রক্রিয়া, খাতা দেখানো, স্ক্রুটিনি, Holistic Report Card ও সেমিনারের সময়সূচি
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="downloadAcademicReminders()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
+              <span>Set Reminders</span>
+            </button>
+            <button onclick="shareAcademicWhatsApp()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>Share WhatsApp</span>
+            </button>
+            <button onclick="copyAcademicSchedule()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+            <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+              </svg>
+              <span>Print</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="pt-3.5 flex flex-wrap items-center gap-1.5 no-print" id="academic-filter-bar">
+          <button onclick="filterAcademic('ALL')" data-cat="ALL" class="acad-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition-all">
+            All Events (11)
+          </button>
+          <button onclick="filterAcademic('ADMISSION')" data-cat="ADMISSION" class="acad-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition-all">
+            🎓 Admission (ভর্তি)
+          </button>
+          <button onclick="filterAcademic('EVALUATION')" data-cat="EVALUATION" class="acad-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-800 border border-slate-200 transition-all">
+            📝 Script & Result (খাতা ও রেজাল্ট)
+          </button>
+          <button onclick="filterAcademic('PORTAL')" data-cat="PORTAL" class="acad-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200 transition-all">
+            💻 Portal & Correction
+          </button>
+          <button onclick="filterAcademic('SEMINAR')" data-cat="SEMINAR" class="acad-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-purple-800 border border-slate-200 transition-all">
+            🎤 Seminar (XII)
+          </button>
+        </div>
+      </div>
+
+      <!-- Next Upcoming Academic Event Highlight Banner -->
+      <div id="academic-upcoming-banner"></div>
+
+      <!-- Chronological Academic Events Timeline -->
+      <div id="academic-events-list" class="space-y-3"></div>
+
     </section>
 
   </main>
 
-  <footer class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-slate-400">
-    Mansuka L. N. High School (H.S.) &bull; 3rd Summative Evaluation – 2026
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 px-4 text-center text-xs text-slate-500 no-print">
+    <p class="font-semibold text-slate-700">MANSUKA L. N. HIGH SCHOOL (H.S.)</p>
+    <p class="mt-0.5">3rd Summative Evaluation & Academic Calendar – 2026 • Exam Time: 11:30 AM to 02:30 PM • All Reliever Duty: 40 Minutes</p>
   </footer>
 
+  <!-- ========================================================= -->
+  <!-- APPLICATION DATA & LOGIC                                  -->
+  <!-- ========================================================= -->
   <script>
-    const ROOMS = ["1.5", "1.11", "1.12", "1.13", "1.14", "1.15", "1.9", "1.10", "1.4", "2.5", "2.7", "3.1", "3.2", "3.7", "3.4"];
+    const ROOM_ORDER = [
+      "1.5", "1.11", "1.12", "1.13", "1.14", "1.15",
+      "1.9", "1.10", "1.4", "2.5", "2.7", "3.1", "3.2", "3.7", "3.4"
+    ];
 
-    const SCHEDULE = [
+    const DUTY_SCHEDULE = [
       {
-        date: "30.11.26",
         isoDate: "2026-11-30",
+        date: "30.11.26",
         day: "MONDAY",
         rooms: {
-          "1.5": "AS", "1.11": "NP", "1.12": "JS", "1.13": "AKG", "1.14": "SG",
-          "1.15": "GR", "1.9": "DR", "1.10": "SP", "1.4": "KM", "2.5": "NB",
-          "2.7": "PKS", "3.1": "AM", "3.2": "S.PAL", "3.7": "SKB", "3.4": "LKR + RKP"
+          "1.5": ["AS"],
+          "1.11": ["NP"],
+          "1.12": ["JS"],
+          "1.13": ["AKG"],
+          "1.14": ["SG"],
+          "1.15": ["GR"],
+          "1.9": ["DR"],
+          "1.10": ["SP"],
+          "1.4": ["KM"],
+          "2.5": ["NB"],
+          "2.7": ["PKS"],
+          "3.1": ["AM"],
+          "3.2": ["S.PAL"],
+          "3.7": ["SKB"],
+          "3.4": ["LKR", "RKP"]
         },
         relievers: [
           { teacher: "AK", covers: ["1.5", "1.11", "1.12"] },
           { teacher: "S.ALI", covers: ["1.13", "1.14", "1.15"] },
-          { teacher: "R.S", covers: ["1.9", "1.10", "1.4"] },
-          { teacher: "K.K.C", covers: ["2.5", "2.7"] },
+          { teacher: "RS", covers: ["1.9", "1.10"] },
+          { teacher: "KKC", covers: ["1.4", "2.5", "2.7"] },
           { teacher: "S.SING", covers: ["3.1", "3.2", "3.7"] },
           { teacher: "KH", covers: ["3.4"] }
         ],
         reserve: ["GPS", "SS", "ABG", "JD", "SA", "SR", "RG", "UM", "BS", "AB"]
       },
       {
-        date: "01.12.26",
         isoDate: "2026-12-01",
+        date: "01.12.26",
         day: "TUESDAY",
         rooms: {
-          "1.5": "KM", "1.11": "AM", "1.12": "KKC", "1.13": "KH", "1.14": "S.PAL",
-          "1.15": "S.SING", "1.9": "PKS", "1.10": "ABG", "1.4": "AS", "2.5": "SP",
-          "2.7": "AK", "3.1": "JS", "3.2": "AKG", "3.7": "SG", "3.4": "SS + RS"
+          "1.5": ["KM"],
+          "1.11": ["AM"],
+          "1.12": ["KKC"],
+          "1.13": ["KH"],
+          "1.14": ["S.PAL"],
+          "1.15": ["S.SING"],
+          "1.9": ["PKS"],
+          "1.10": ["ABG"],
+          "1.4": ["AS"],
+          "2.5": ["SP"],
+          "2.7": ["AK"],
+          "3.1": ["JS"],
+          "3.2": ["AKG"],
+          "3.7": ["SG"],
+          "3.4": ["SS", "RS"]
         },
         relievers: [
           { teacher: "SKB", covers: ["1.5", "1.11", "1.12"] },
           { teacher: "AB", covers: ["1.13", "1.14", "1.15"] },
           { teacher: "NP", covers: ["1.9", "1.10"] },
-          { teacher: "S.A", covers: ["1.4", "2.5", "2.7"] },
+          { teacher: "SA", covers: ["1.4", "2.5", "2.7"] },
           { teacher: "DR", covers: ["3.1", "3.2", "3.7"] },
           { teacher: "SR", covers: ["3.4"] }
         ],
         reserve: ["NB", "GPS", "LKR", "RKP", "JD", "GR", "S.ALI", "RG", "UM", "BS"]
       },
       {
-        date: "02.12.26",
         isoDate: "2026-12-02",
+        date: "02.12.26",
         day: "WEDNESDAY",
         rooms: {
-          "1.5": "NP", "1.11": "AS", "1.12": "NB", "1.13": "SS", "1.14": "KKC",
-          "1.15": "LKR", "1.9": "RKP", "1.10": "GR", "1.4": "AB", "2.5": "AK",
-          "2.7": "DR", "3.1": "RG", "3.2": "KH", "3.7": "SA", "3.4": "AKG + SG"
+          "1.5": ["NP"],
+          "1.11": ["AS"],
+          "1.12": ["NB"],
+          "1.13": ["SS"],
+          "1.14": ["KKC"],
+          "1.15": ["LKR"],
+          "1.9": ["RKP"],
+          "1.10": ["GR"],
+          "1.4": ["AB"],
+          "2.5": ["AK"],
+          "2.7": ["DR"],
+          "3.1": ["RG"],
+          "3.2": ["KH"],
+          "3.7": ["SA"],
+          "3.4": ["AKG", "SG"]
         },
         relievers: [
           { teacher: "ABG", covers: ["1.5", "1.11", "1.12"] },
@@ -228,13 +601,25 @@
         reserve: ["KM", "GPS", "SKB", "JD", "JS", "S.ALI", "SP", "S.PAL", "UM", "BS"]
       },
       {
-        date: "03.12.26",
         isoDate: "2026-12-03",
+        date: "03.12.26",
         day: "THURSDAY",
         rooms: {
-          "1.5": "RKP", "1.11": "RG", "1.12": "AS", "1.13": "SKB", "1.14": "LKR",
-          "1.15": "SG", "1.9": "S.ALI", "1.10": "NB", "1.4": "AK", "2.5": "SA",
-          "2.7": "JS", "3.1": "RS", "3.2": "DR", "3.7": "KH", "3.4": "AM + S.PAL"
+          "1.5": ["RKP"],
+          "1.11": ["RG"],
+          "1.12": ["AS"],
+          "1.13": ["SKB"],
+          "1.14": ["LKR"],
+          "1.15": ["SG"],
+          "1.9": ["S.ALI"],
+          "1.10": ["NB"],
+          "1.4": ["AK"],
+          "2.5": ["SA"],
+          "2.7": ["JS"],
+          "3.1": ["RS"],
+          "3.2": ["DR"],
+          "3.7": ["KH"],
+          "3.4": ["AM", "S.PAL"]
         },
         relievers: [
           { teacher: "GR", covers: ["1.5", "1.11", "1.12"] },
@@ -247,32 +632,56 @@
         reserve: ["GPS", "PKS", "KKC", "JD", "NP", "AKG", "SR", "SP", "S.SING", "UM"]
       },
       {
-        date: "05.12.26",
         isoDate: "2026-12-05",
+        date: "05.12.26",
         day: "SATURDAY",
         rooms: {
-          "1.5": "SKB", "1.11": "KKC", "1.12": "ABG", "1.13": "GR", "1.14": "S.SING",
-          "1.15": "RG", "1.9": "S.PAL", "1.10": "RKP", "1.4": "PKS", "2.5": "KM",
-          "2.7": "SS", "3.1": "DR", "3.2": "S.ALI", "3.7": "S.PAL", "3.4": "NP + SA"
+          "1.5": ["SKB"],
+          "1.11": ["KKC"],
+          "1.12": ["ABG"],
+          "1.13": ["GR"],
+          "1.14": ["S.SING"],
+          "1.15": ["RG"],
+          "1.9": ["S.PAL"],
+          "1.10": ["RKP"],
+          "1.4": ["PKS"],
+          "2.5": ["KM"],
+          "2.7": ["SS"],
+          "3.1": ["DR"],
+          "3.2": ["S.ALI"],
+          "3.7": ["S.PAL"],
+          "3.4": ["NP", "SA"]
         },
         relievers: [
           { teacher: "AKG", covers: ["1.5", "1.11", "1.12"] },
           { teacher: "BS", covers: ["1.13", "1.14", "1.15"] },
           { teacher: "LKR", covers: ["1.9", "1.10"] },
-          { teacher: "S.G", covers: ["1.4", "2.5", "2.7"] },
+          { teacher: "SG", covers: ["1.4", "2.5", "2.7"] },
           { teacher: "SR", covers: ["3.1", "3.2", "3.7"] },
           { teacher: "JS", covers: ["3.4"] }
         ],
         reserve: ["NB", "GPS", "JD", "AK", "RS", "AM", "KH", "AS", "UM", "AB"]
       },
       {
-        date: "07.12.26",
         isoDate: "2026-12-07",
+        date: "07.12.26",
         day: "MONDAY",
         rooms: {
-          "1.5": "SS", "1.11": "S.SING", "1.12": "GPS", "1.13": "KKC", "1.14": "AM",
-          "1.15": "JS", "1.9": "RS", "1.10": "ABG", "1.4": "SA", "2.5": "S.ALI",
-          "2.7": "AS", "3.1": "KH", "3.2": "GR", "3.7": "RKP", "3.4": "SKB + AK"
+          "1.5": ["SS"],
+          "1.11": ["S.SING"],
+          "1.12": ["GPS"],
+          "1.13": ["KKC"],
+          "1.14": ["AM"],
+          "1.15": ["JS"],
+          "1.9": ["RS"],
+          "1.10": ["ABG"],
+          "1.4": ["SA"],
+          "2.5": ["S.ALI"],
+          "2.7": ["AS"],
+          "3.1": ["KH"],
+          "3.2": ["GR"],
+          "3.7": ["RKP"],
+          "3.4": ["SKB", "AK"]
         },
         relievers: [
           { teacher: "SR", covers: ["1.5", "1.11", "1.12"] },
@@ -285,13 +694,25 @@
         reserve: ["KM", "ABG", "PKS", "LKR", "JD", "NP", "AKG", "SG", "DR", "UM"]
       },
       {
-        date: "08.12.26",
         isoDate: "2026-12-08",
+        date: "08.12.26",
         day: "TUESDAY",
         rooms: {
-          "1.5": "SA", "1.11": "KM", "1.12": "LKR", "1.13": "NB", "1.14": "AKG",
-          "1.15": "PKS", "1.9": "RG", "1.10": "KH", "1.4": "S.ALI", "2.5": "SS",
-          "2.7": "AB", "3.1": "RS", "3.2": "SP", "3.7": "S.SING", "3.4": "ABG + PS"
+          "1.5": ["SA"],
+          "1.11": ["KM"],
+          "1.12": ["LKR"],
+          "1.13": ["NB"],
+          "1.14": ["AKG"],
+          "1.15": ["PKS"],
+          "1.9": ["RG"],
+          "1.10": ["KH"],
+          "1.4": ["S.ALI"],
+          "2.5": ["SS"],
+          "2.7": ["AB"],
+          "3.1": ["RS"],
+          "3.2": ["SP"],
+          "3.7": ["S.SING"],
+          "3.4": ["ABG", "GPS"]
         },
         relievers: [
           { teacher: "SG", covers: ["1.5", "1.11", "1.12"] },
@@ -304,239 +725,333 @@
         reserve: ["KKC", "SKB", "RKP", "JD", "JS", "AK", "AM", "S.PAL", "AS", "UM"]
       },
       {
-        date: "09.12.26",
         isoDate: "2026-12-09",
+        date: "09.12.26",
         day: "WEDNESDAY",
         rooms: {
-          "1.5": "GPS", "1.11": "S.ALI", "1.12": "BS", "1.13": "JS", "1.14": "NP",
-          "1.15": "KKC", "1.9": "S.PAL", "1.10": "AK", "1.4": "AB", "2.5": "AS",
-          "2.7": "AM", "3.1": "SP", "3.2": "LKR", "3.7": "DR", "3.4": "NB + RG"
+          "1.5": ["GPS"],
+          "1.11": ["S.ALI"],
+          "1.12": ["BS"],
+          "1.13": ["JS"],
+          "1.14": ["NP"],
+          "1.15": ["KKC"],
+          "1.9": ["S.PAL"],
+          "1.10": ["AK"],
+          "1.4": ["AB"],
+          "2.5": ["AS"],
+          "2.7": ["AM"],
+          "3.1": ["SP"],
+          "3.2": ["LKR"],
+          "3.7": ["DR"],
+          "3.4": ["NB", "RG"]
         },
         relievers: [],
-        reserve: ["KM", "SS", "ABG", "PKS", "SKB", "RKP", "JD", "SA", "AK", "G.SG", "SR", "GR", "RS", "S.SING", "KH", "UM"]
+        reserve: ["KM", "SS", "ABG", "PKS", "SKB", "RKP", "JD", "SA", "SG", "SR", "GR", "RS", "S.SING", "KH", "UM"]
       },
       {
-        date: "10.12.26",
         isoDate: "2026-12-10",
+        date: "10.12.26",
         day: "THURSDAY",
         rooms: {
-          "1.5": "S.SING", "1.11": "SP", "1.12": "SKB", "1.13": "AM", "1.14": "RG",
-          "1.15": "S.PAL", "1.9": "AKG", "1.10": "PKS", "1.4": "RKP", "2.5": "GPS",
-          "2.7": "KM", "3.1": "GR", "3.2": "AKG", "3.7": "AB", "3.4": "KH + SR"
+          "1.5": ["S.SING"],
+          "1.11": ["SP"],
+          "1.12": ["SKB"],
+          "1.13": ["AM"],
+          "1.14": ["RG"],
+          "1.15": ["S.PAL"],
+          "1.9": ["AKG"],
+          "1.10": ["PKS"],
+          "1.4": ["RKP"],
+          "2.5": ["GPS"],
+          "2.7": ["KM"],
+          "3.1": ["GR"],
+          "3.2": ["ABG"],
+          "3.7": ["AB"],
+          "3.4": ["KH", "SR"]
         },
         relievers: [],
-        reserve: ["NB", "SS", "ABG", "KKC", "LKR", "JD", "NP", "JS", "SA", "SG", "S.ALI", "RS", "DR", "AS", "UM", "BS"]
+        reserve: ["NB", "SS", "AKG", "KKC", "LKR", "JD", "NP", "JS", "SA", "SG", "S.ALI", "RS", "DR", "AS", "UM", "BS"]
       }
     ];
 
-    function normalizeTeacher(raw) {
-      const cleaned = raw.trim().toUpperCase().replace(/\s+/g, " ");
-      const aliases = {
-        "R.S": "RS",
-        "S.A": "SA",
-        "K.K.C": "KKC",
-        "S.G": "SG",
-        "G.SG": "SG",
-        "S ALI": "S.ALI",
-        "S PAL": "S.PAL",
-        "S SING": "S.SING"
-      };
-      return aliases[cleaned] || cleaned;
-    }
-
-    const teacherSet = new Set();
-    SCHEDULE.forEach(dayObj => {
-      Object.values(dayObj.rooms).forEach(val => {
-        val.split("+").forEach(t => teacherSet.add(normalizeTeacher(t)));
-      });
-      dayObj.relievers.forEach(r => teacherSet.add(normalizeTeacher(r.teacher)));
-      dayObj.reserve.forEach(t => teacherSet.add(normalizeTeacher(t)));
-    });
-    const ALL_TEACHERS = Array.from(teacherSet).sort();
-
-    let currentTeacher = "";
-    let selectedDateFilter = "ALL";
-
-    function init() {
-      const selectEl = document.getElementById("teacher-select");
-      ALL_TEACHERS.forEach(t => {
-        const opt = document.createElement("option");
-        opt.value = t;
-        opt.textContent = t;
-        selectEl.appendChild(opt);
-      });
-
-      renderTeacherPills(ALL_TEACHERS);
-      renderDateFilterPills();
-      renderFullChart("ALL");
-
-      const saved = localStorage.getItem("mansuka_selected_teacher_2026");
-      if (saved && ALL_TEACHERS.includes(saved)) {
-        selectTeacher(saved, true);
+    // =========================================================
+    // ACADEMIC CALENDAR DATASET (Chronological)
+    // =========================================================
+    const ACADEMIC_EVENTS = [
+      {
+        startIso: "2026-12-01",
+        endIso: "2026-12-15",
+        dayBadge: "01 – 15",
+        monthBadge: "DEC",
+        dateLabel: "01.12.2026 – 15.12.2026",
+        category: "ADMISSION",
+        categoryLabel: "Class V Admission",
+        title: "Class V Form Distribution (Admission Test)",
+        titleBn: "পঞ্চম শ্রেণির (Class V) ভর্তি পরীক্ষার ফর্ম বিতরণ",
+        details: [
+          "Class V-এর ভর্তি পরীক্ষার আবেদনপত্র (Form) বিতরণ চলবে ০১/১২/২০২৬ থেকে ১৫/১২/২০২৬ পর্যন্ত।"
+        ]
+      },
+      {
+        startIso: "2026-12-10",
+        endIso: "2026-12-10",
+        dayBadge: "10",
+        monthBadge: "DEC",
+        dateLabel: "10.12.2026 (Thursday)",
+        category: "PORTAL",
+        categoryLabel: "Marks Correction",
+        title: "1st & 2nd Summative Entry Dispute Correction",
+        titleBn: "1st ও 2nd Summative Entry-তে Dispute (অসঙ্গতি) সংশোধন",
+        details: [
+          "যাদের 1st এবং 2nd Summative Entry-তে Dispute আছে, ১০/১২/২০২৬ তারিখের মধ্যে তাদের Correction করতে হবে।"
+        ]
+      },
+      {
+        startIso: "2026-12-14",
+        endIso: "2026-12-14",
+        dayBadge: "14",
+        monthBadge: "DEC",
+        dateLabel: "14.12.2026 (Monday)",
+        category: "SEMINAR",
+        categoryLabel: "Seminar • Class XII",
+        title: "Brainware Seminar — Class XII",
+        titleBn: "দ্বাদশ শ্রেণির (Class XII) শিক্ষার্থীদের জন্য (Brainware) সেমিনার",
+        details: [
+          "উচ্চমাধ্যমিক (Class XII) ছাত্রছাত্রীদের জন্য Brainware-এর উদ্যোগে বিশেষ সেমিনার।"
+        ]
+      },
+      {
+        startIso: "2026-12-15",
+        endIso: "2026-12-15",
+        dayBadge: "15",
+        monthBadge: "DEC",
+        dateLabel: "15.12.2026 (Tuesday)",
+        category: "EVALUATION",
+        categoryLabel: "Script Showing",
+        title: "Test Examination Answer Script Showing",
+        titleBn: "Test পরীক্ষার উত্তরপত্র (খাতা) দেখানো",
+        details: [
+          "মাধ্যমিক / উচ্চমাধ্যমিক টেস্ট (Test) পরীক্ষার মূল্যায়িত খাতা শিক্ষার্থীদের দেখানো হবে।"
+        ]
+      },
+      {
+        startIso: "2026-12-18",
+        endIso: "2026-12-18",
+        dayBadge: "18",
+        monthBadge: "DEC",
+        dateLabel: "18.12.2026 (Friday)",
+        category: "ADMISSION",
+        categoryLabel: "Class V Exam & Result",
+        title: "Class V Admission Test & Result Publication",
+        titleBn: "পঞ্চম শ্রেণির (Class V) ভর্তি পরীক্ষা ও ফলাফল প্রকাশ",
+        details: [
+          "Class V-এর ভর্তি পরীক্ষা (Admission Test) গ্রহণ এবং ওই দিনই ফলাফল (Result) প্রকাশ করা হবে।"
+        ]
+      },
+      {
+        startIso: "2026-12-21",
+        endIso: "2026-12-21",
+        dayBadge: "21",
+        monthBadge: "DEC",
+        dateLabel: "21.12.2026 (Monday)",
+        category: "PORTAL",
+        categoryLabel: "Script & Biswa.net",
+        title: "Answer Script Showing + Biswa.net Entry Complete",
+        titleBn: "খাতা দেখানো এবং Biswa.net পোর্টালে এন্ট্রি সম্পূর্ণ করা",
+        details: [
+          "শিক্ষার্থীদের খাতা দেখানো এবং ২১/১২/২০২৬ তারিখের মধ্যে Biswa.net Entry-র কাজ সম্পূর্ণ করতে হবে।"
+        ]
+      },
+      {
+        startIso: "2026-12-21",
+        endIso: "2026-12-23",
+        dayBadge: "21 – 23",
+        monthBadge: "DEC",
+        dateLabel: "21.12.2026 – 23.12.2026",
+        category: "ADMISSION",
+        categoryLabel: "Office Admission",
+        title: "Class V Admission Process (Office)",
+        titleBn: "পঞ্চম শ্রেণির (Class V) ভর্তি প্রক্রিয়া (অফিসে)",
+        details: [
+          "২১/১২, ২২/১২ এবং ২৩/১২/২০২৬ — এই তিন দিন বিদ্যালয় অফিসে Class V-এর ভর্তি প্রক্রিয়া চলবে।"
+        ]
+      },
+      {
+        startIso: "2026-12-22",
+        endIso: "2026-12-22",
+        dayBadge: "22",
+        monthBadge: "DEC",
+        dateLabel: "22.12.2026 (Tuesday)",
+        category: "EVALUATION",
+        categoryLabel: "Scrutiny & Report Card",
+        title: "Scrutiny (1st Half) & Holistic Report Card Preparation (2nd Half)",
+        titleBn: "স্ক্রুটিনি ও Holistic Report Card তৈরি",
+        details: [
+          "১ম অর্ধ (1st Half): খাতা ও নম্বর স্ক্রুটিনি (Scrutinee)",
+          "২য় অর্ধ (2nd Half): Holistic Report Card তৈরি করা"
+        ]
+      },
+      {
+        startIso: "2026-12-23",
+        endIso: "2026-12-23",
+        dayBadge: "23",
+        monthBadge: "DEC",
+        dateLabel: "23.12.2026 (Wednesday)",
+        category: "EVALUATION",
+        categoryLabel: "Result Review",
+        title: "Result Review & Holistic Report Card",
+        titleBn: "রেজাল্ট রিভিউ এবং Holistic Report Card সংক্রান্ত কাজ",
+        details: [
+          "ফলাফল পর্যালোচনা (Result Review) এবং Holistic Report Card চূড়ান্তকরণ।"
+        ]
+      },
+      {
+        startIso: "2026-12-24",
+        endIso: "2026-12-24",
+        dayBadge: "24",
+        monthBadge: "DEC",
+        dateLabel: "24.12.2026 (Thursday)",
+        category: "EVALUATION",
+        categoryLabel: "Class V – IX Scripts",
+        title: "Class V – IX 3rd Summative Answer Script Showing",
+        titleBn: "পঞ্চম থেকে নবম শ্রেণির (Class V – IX) 3rd Summative খাতা দেখানো",
+        details: [
+          "Class V থেকে Class IX পর্যন্ত 3rd Summative Evaluation-এর খাতা দেখানো হবে।"
+        ]
+      },
+      {
+        startIso: "2026-12-28",
+        endIso: "2026-12-29",
+        dayBadge: "28 – 29",
+        monthBadge: "DEC",
+        dateLabel: "28.12.2026 – 29.12.2026",
+        category: "ADMISSION",
+        categoryLabel: "New Admission (VI–IX)",
+        title: "Class VI – IX New Admission",
+        titleBn: "ষষ্ঠ থেকে নবম শ্রেণির (Class VI – IX) নতুন ভর্তি",
+        details: [
+          "২৮/১২/২০২৬ এবং ২৯/১২/২০২৬ — এই দুই দিন Class VI থেকে Class IX পর্যন্ত নতুন ছাত্রছাত্রী ভর্তি (New Admission) নেওয়া হবে।"
+        ]
       }
-    }
+    ];
 
-    function renderTeacherPills(list) {
-      const container = document.getElementById("teacher-pills");
-      container.innerHTML = "";
-      list.forEach(t => {
-        const btn = document.createElement("button");
-        const isSelected = t === currentTeacher;
-        btn.className = `px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
-          isSelected
-            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-            : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50 hover:border-indigo-300"
-        }`;
-        btn.textContent = t;
-        btn.onclick = () => selectTeacher(t);
-        container.appendChild(btn);
-      });
-    }
+    // State variables
+    let ALL_TEACHERS = [];
+    let selectedTeacher = "";
+    let selectedDateIndex = 0;
+    let selectedAcademicCategory = "ALL";
+    let deferredInstallPrompt = null;
 
-    function filterTeacherPills(query) {
-      const q = query.trim().toUpperCase();
-      const filtered = ALL_TEACHERS.filter(t => t.includes(q));
-      renderTeacherPills(filtered);
-      if (filtered.length === 1 && q.length >= 2) {
-        selectTeacher(filtered[0]);
-      }
-    }
+    const STORAGE_KEY = "mansuka_duty_2026_teacher";
+    const NL = String.fromCharCode(10);
 
-    function getTeacherDuties(teacher) {
-      return SCHEDULE.map(dayObj => {
-        const matchedRooms = [];
-        Object.entries(dayObj.rooms).forEach(([room, assigned]) => {
-          const teachersInRoom = assigned.split("+").map(normalizeTeacher);
-          if (teachersInRoom.includes(teacher)) {
-            matchedRooms.push({
-              room,
-              coInvigilator: teachersInRoom.length > 1 ? teachersInRoom.filter(x => x !== teacher).join(", ") : null
-            });
-          }
-        });
+    // =========================================================
+    // PWA / APP INSTALL & OFFLINE DOWNLOAD HANDLERS
+    // =========================================================
+    function setupDynamicPwaManifest() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#312e81"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="210">MLN</text></svg>`;
+        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
 
-        const matchedReliever = dayObj.relievers.find(r => normalizeTeacher(r.teacher) === teacher) || null;
-        const isReserve = dayObj.reserve.map(normalizeTeacher).includes(teacher);
-
-        return {
-          date: dayObj.date,
-          isoDate: dayObj.isoDate,
-          day: dayObj.day,
-          rooms: matchedRooms,
-          reliever: matchedReliever,
-          reserve: isReserve
+        const manifest = {
+          name: "Mansuka Duty & Academic 2026",
+          short_name: "Mansuka Duty",
+          description: "Invigilator Duty Chart & Academic Calendar 2026 - Mansuka L. N. High School (H.S.)",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#f8fafc",
+          theme_color: "#312e81",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+            { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+          ]
         };
-      });
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (e) {}
     }
 
-    function selectTeacher(teacher) {
-      if (!teacher) return;
-      currentTeacher = teacher;
-      document.getElementById("teacher-select").value = teacher;
-      localStorage.setItem("mansuka_selected_teacher_2026", teacher);
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const labelEl = document.getElementById("header-install-label");
+      if (labelEl) labelEl.textContent = "Install App";
+      const directBox = document.getElementById("pwa-direct-install-box");
+      if (directBox) directBox.classList.remove("hidden");
+    });
 
-      document.getElementById("saved-badge").classList.remove("hidden");
-      document.getElementById("empty-state").classList.add("hidden");
-      document.getElementById("teacher-duty-container").classList.remove("hidden");
-      document.getElementById("reminder-toast").classList.add("hidden");
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      closeInstallModal();
+      showToast("App installed on your home screen!");
+    });
 
-      renderTeacherPills(ALL_TEACHERS);
-
-      const duties = getTeacherDuties(teacher);
-      document.getElementById("display-teacher-name").textContent = teacher;
-
-      let roomCount = 0, relieverCount = 0, reserveCount = 0;
-      duties.forEach(d => {
-        if (d.rooms.length) roomCount += d.rooms.length;
-        if (d.reliever) relieverCount++;
-        if (d.reserve) reserveCount++;
-      });
-      document.getElementById("duty-stats").textContent =
-        `Total: ${roomCount} Room Invigilation • ${relieverCount} Reliever • ${reserveCount} Reserve/Q.Setter`;
-
-      const todayIso = new Date().toISOString().slice(0, 10);
-      let highlightDay = duties.find(d => d.isoDate === todayIso);
-      let isExactToday = Boolean(highlightDay);
-      if (!highlightDay) {
-        highlightDay = duties.find(d => d.isoDate > todayIso) || duties[0];
+    function handleInstallButtonClick() {
+      const modal = document.getElementById("install-modal");
+      const directBox = document.getElementById("pwa-direct-install-box");
+      if (deferredInstallPrompt) {
+        directBox.classList.remove("hidden");
       }
-
-      document.getElementById("banner-label").textContent = isExactToday
-        ? `TODAY'S DUTY (${highlightDay.date} • ${highlightDay.day})`
-        : `NEXT SCHEDULED DUTY (${highlightDay.date} • ${highlightDay.day})`;
-
-      const bannerParts = [];
-      if (highlightDay.rooms.length) {
-        bannerParts.push(`Room ${highlightDay.rooms.map(r => r.room).join(" & ")}`);
-      }
-      if (highlightDay.reliever) {
-        bannerParts.push(`Reliever (Rooms: ${highlightDay.reliever.covers.join(", ")})`);
-      }
-      if (highlightDay.reserve) {
-        bannerParts.push(`Reserve / Q. Setter`);
-      }
-      document.getElementById("banner-title").textContent = bannerParts.length ? bannerParts.join(" + ") : "No Duty Assigned";
-      document.getElementById("banner-sub").textContent = "Reporting Time: 11:30 AM – 02:30 PM";
-
-      const listEl = document.getElementById("duty-cards-list");
-      listEl.innerHTML = "";
-
-      duties.forEach(d => {
-        const isToday = d.isoDate === todayIso;
-        const row = document.createElement("div");
-        row.className = `py-3.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isToday ? "bg-amber-50/70 rounded-xl my-1 px-3 border border-amber-200" : ""}`;
-
-        let badgesHtml = "";
-        if (d.rooms.length) {
-          d.rooms.forEach(r => {
-            badgesHtml += `
-              <span class="inline-flex items-center gap-1.5 bg-indigo-100 text-indigo-900 border border-indigo-200 px-3 py-1 rounded-lg text-xs font-extrabold">
-                🏫 Room ${r.room} ${r.coInvigilator ? `<span class="font-normal text-indigo-700">(with ${r.coInvigilator})</span>` : ""}
-              </span>`;
-          });
-        }
-        if (d.reliever) {
-          badgesHtml += `
-            <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1 rounded-lg text-xs font-bold">
-              ⏱️ Reliever &bull; Rooms: ${d.reliever.covers.join(", ")}
-            </span>`;
-        }
-        if (d.reserve) {
-          badgesHtml += `
-            <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-lg text-xs font-bold">
-              📋 Reserve / Q. Setter
-            </span>`;
-        }
-        if (!badgesHtml) {
-          badgesHtml = `<span class="text-xs text-slate-400 italic">No duty listed</span>`;
-        }
-
-        row.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 text-center min-w-[84px]">
-              <div class="text-xs font-extrabold text-slate-800">${d.date}</div>
-              <div class="text-[10px] font-bold text-slate-500 tracking-wider">${d.day.slice(0, 3)}</div>
-            </div>
-            <div>
-              <div class="text-xs font-semibold text-slate-500">${d.day} ${isToday ? '<span class="ml-1 text-[10px] bg-amber-500 text-white px-1.5 py-0.5 rounded font-bold">TODAY</span>' : ''}</div>
-              <div class="flex flex-wrap gap-1.5 mt-1">${badgesHtml}</div>
-            </div>
-          </div>
-        `;
-        listEl.appendChild(row);
-      });
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
-    // Generate & Download .ICS Calendar File with 1 Day Before (-P1D) and 15 Mins Before (-PT15M) Alarms
-    function downloadCalendarReminders() {
-      if (!currentTeacher) return;
-      const duties = getTeacherDuties(currentTeacher);
-      const activeDuties = duties.filter(d => d.rooms.length > 0 || d.reliever || d.reserve);
+    function closeInstallModal() {
+      const modal = document.getElementById("install-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
 
-      if (activeDuties.length === 0) {
-        alert("No duties assigned for this initial.");
-        return;
+    async function triggerDirectPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        deferredInstallPrompt = null;
+        closeInstallModal();
       }
+    }
+
+    function downloadOfflineAppFile() {
+      try {
+        const docHtml = "<!DOCTYPE html>" + NL + document.documentElement.outerHTML;
+        const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Mansuka_Duty_Academic_2026.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Offline app file downloaded!");
+      } catch (e) {
+        showToast("Unable to download file automatically.");
+      }
+    }
+
+    // =========================================================
+    // CALENDAR REMINDER (.ICS) GENERATOR (1 DAY & 15 MIN BEFORE)
+    // =========================================================
+    function triggerIcsDownload(filename, icsContent) {
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadTeacherReminders() {
+      if (!selectedTeacher) return;
 
       const icsLines = [
         "BEGIN:VCALENDAR",
@@ -547,43 +1062,50 @@
       ];
 
       const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      let count = 0;
 
-      activeDuties.forEach((d, idx) => {
-        const ymd = d.isoDate.replace(/-/g, "");
-        // Exam Time: 11:30 AM to 02:30 PM (14:30) IST
+      DUTY_SCHEDULE.forEach((dayObj, idx) => {
+        const duty = getTeacherDutyForDay(selectedTeacher, dayObj);
+        if (!duty.hasAnyDuty) return;
+
+        count++;
+        const ymd = dayObj.isoDate.replace(/-/g, "");
         const dtStart = `${ymd}T113000`;
         const dtEnd = `${ymd}T143000`;
 
-        const dutyParts = [];
-        if (d.rooms.length) {
-          dutyParts.push(`Room ${d.rooms.map(r => r.room + (r.coInvigilator ? ` (with ${r.coInvigilator})` : "")).join(" & ")}`);
+        const roles = [];
+        if (duty.assignedRooms.length > 0) {
+          duty.assignedRooms.forEach(roomNo => {
+            const co = (dayObj.rooms[roomNo] || []).filter(t => t !== selectedTeacher);
+            roles.push(`Room ${roomNo}${co.length ? ` (with ${co.join(", ")})` : ""}`);
+          });
         }
-        if (d.reliever) {
-          dutyParts.push(`Reliever Duty (Rooms: ${d.reliever.covers.join(", ")})`);
+        if (duty.relieverAssignments.length > 0) {
+          duty.relieverAssignments.forEach(r => {
+            roles.push(`Reliever [Rooms: ${r.covers.join(", ")}]`);
+          });
         }
-        if (d.reserve) {
-          dutyParts.push(`Reserve / Q. Setter`);
+        if (duty.isReserve) {
+          roles.push(`Reserve / Q. Setter`);
         }
 
-        const summary = `Exam Duty (${currentTeacher}): ${dutyParts.join(" + ")}`;
-        const description = `MANSUKA L. N. HIGH SCHOOL (H.S.)\\n3rd Summative Evaluation - 2026\\nTeacher: ${currentTeacher}\\nDuty: ${dutyParts.join(" + ")}\\nTime: 11:30 AM to 02:30 PM`;
+        const summary = `Exam Duty (${selectedTeacher}): ${roles.join(" + ")}`;
+        const description = `MANSUKA L. N. HIGH SCHOOL (H.S.)\\n3rd Summative Evaluation – 2026\\nTeacher: ${selectedTeacher}\\nDuty: ${roles.join(" + ")}\\nReporting Time: 11:30 AM – 02:30 PM`;
 
         icsLines.push(
           "BEGIN:VEVENT",
-          `UID:mansuka-duty-2026-${currentTeacher}-${ymd}-${idx}@mansukalnhs.edu.in`,
+          `UID:mansuka-duty-2026-${selectedTeacher}-${ymd}-${idx}@mansukalnhs.edu.in`,
           `DTSTAMP:${nowStamp}`,
           `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
           `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
           `SUMMARY:${summary}`,
           `DESCRIPTION:${description}`,
           "LOCATION:Mansuka L. N. High School (H.S.)",
-          // Alarm 1: 1 Day Before
           "BEGIN:VALARM",
           "TRIGGER:-P1D",
           "ACTION:DISPLAY",
           `DESCRIPTION:Tomorrow's Exam Duty: ${summary}`,
           "END:VALARM",
-          // Alarm 2: 15 Minutes Before (11:15 AM)
           "BEGIN:VALARM",
           "TRIGGER:-PT15M",
           "ACTION:DISPLAY",
@@ -593,152 +1115,828 @@
         );
       });
 
+      if (count === 0) {
+        showToast(`No duties assigned for ${selectedTeacher}.`);
+        return;
+      }
+
       icsLines.push("END:VCALENDAR");
+      triggerIcsDownload(`Mansuka_Duty_${selectedTeacher}_2026.ics`, icsLines.join("\r\n"));
 
-      const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Mansuka_Duty_${currentTeacher}_2026.ics`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      document.getElementById("reminder-toast").classList.remove("hidden");
+      const helpBox = document.getElementById("duty-reminder-help");
+      if (helpBox) helpBox.classList.remove("hidden");
+      showToast(`Reminders downloaded for ${selectedTeacher}!`);
     }
 
-    function generateDutyShareText() {
-      if (!currentTeacher) return "";
-      const duties = getTeacherDuties(currentTeacher);
-      let lines = [
-        `*MANSUKA L. N. HIGH SCHOOL (H.S.)*`,
-        `3rd Summative Evaluation – 2026`,
-        `Invigilator Duty for: *${currentTeacher}*`,
-        `Time: 11:30 AM – 02:30 PM`,
-        `-------------------------`
+    function downloadAcademicReminders() {
+      const icsLines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Mansuka LN High School//Academic Calendar 2026//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH"
       ];
-      duties.forEach(d => {
-        const parts = [];
-        if (d.rooms.length) parts.push(`Room ${d.rooms.map(r => r.room).join(" & ")}`);
-        if (d.reliever) parts.push(`Reliever (${d.reliever.covers.join(", ")})`);
-        if (d.reserve) parts.push(`Reserve / Q. Setter`);
-        lines.push(`• *${d.date} (${d.day.slice(0, 3)}):* ${parts.length ? parts.join(" + ") : "No Duty"}`);
+
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+      ACADEMIC_EVENTS.forEach((ev, idx) => {
+        const ymd = ev.startIso.replace(/-/g, "");
+        const dtStart = `${ymd}T110000`;
+        const dtEnd = `${ymd}T160000`;
+
+        icsLines.push(
+          "BEGIN:VEVENT",
+          `UID:mansuka-acad-2026-${ymd}-${idx}@mansukalnhs.edu.in`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
+          `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
+          `SUMMARY:${ev.title}`,
+          `DESCRIPTION:MANSUKA L. N. HIGH SCHOOL (H.S.)\\n${ev.titleBn}\\n${ev.details.join(" | ")}`,
+          "LOCATION:Mansuka L. N. High School (H.S.)",
+          "BEGIN:VALARM",
+          "TRIGGER:-P1D",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:Tomorrow: ${ev.title}`,
+          "END:VALARM",
+          "BEGIN:VALARM",
+          "TRIGGER:-PT15M",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:Starting in 15 Mins: ${ev.title}`,
+          "END:VALARM",
+          "END:VEVENT"
+        );
       });
-      return lines.join("\n");
+
+      icsLines.push("END:VCALENDAR");
+      triggerIcsDownload("Mansuka_Academic_Calendar_Dec2026.ics", icsLines.join("\r\n"));
+      showToast("Academic Calendar reminders (.ics) downloaded!");
     }
 
-    function shareOnWhatsApp() {
-      const text = encodeURIComponent(generateDutyShareText());
-      window.open(`https://wa.me/?text=${text}`, "_blank");
-    }
-
-    function copyDutyText() {
-      const text = generateDutyShareText();
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.getElementById("copy-btn");
-        btn.textContent = "✓ Copied!";
-        setTimeout(() => (btn.textContent = "Copy Text"), 2000);
+    // =========================================================
+    // CORE DUTY & ACADEMIC APP LOGIC
+    // =========================================================
+    function extractUniqueTeachers() {
+      const set = new Set();
+      DUTY_SCHEDULE.forEach(dayObj => {
+        Object.values(dayObj.rooms).forEach(list => list.forEach(t => set.add(t)));
+        dayObj.relievers.forEach(r => set.add(r.teacher));
+        dayObj.reserve.forEach(t => set.add(t));
       });
+      ALL_TEACHERS = Array.from(set).sort((a, b) => a.localeCompare(b));
     }
 
-    function switchTab(tab) {
-      const isMyDuty = tab === "my-duty";
-      document.getElementById("view-my-duty").classList.toggle("hidden", !isMyDuty);
-      document.getElementById("view-full-chart").classList.toggle("hidden", isMyDuty);
-
-      document.getElementById("tab-my-duty").className = isMyDuty
-        ? "flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-indigo-600 text-white shadow"
-        : "flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100";
-
-      document.getElementById("tab-full-chart").className = !isMyDuty
-        ? "flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all bg-indigo-600 text-white shadow"
-        : "flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100";
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2800);
     }
 
-    function renderDateFilterPills() {
-      const container = document.getElementById("date-filter-pills");
-      const dates = ["ALL", ...SCHEDULE.map(s => s.date)];
-      container.innerHTML = "";
-      dates.forEach(d => {
-        const btn = document.createElement("button");
-        const active = d === selectedDateFilter;
-        btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition ${
-          active ? "bg-indigo-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-        }`;
-        btn.textContent = d === "ALL" ? "All Dates" : d;
-        btn.onclick = () => {
-          selectedDateFilter = d;
-          renderDateFilterPills();
-          renderFullChart(d);
-        };
-        container.appendChild(btn);
+    function switchTab(tabName) {
+      const tabs = {
+        teacher: { btn: document.getElementById("tab-teacher"), view: document.getElementById("view-teacher") },
+        date: { btn: document.getElementById("tab-date"), view: document.getElementById("view-date") },
+        academic: { btn: document.getElementById("tab-academic"), view: document.getElementById("view-academic") }
+      };
+
+      const activeClass = "flex-1 sm:flex-none shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm";
+      const inactiveClass = "flex-1 sm:flex-none shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100";
+
+      Object.keys(tabs).forEach(key => {
+        if (key === tabName) {
+          tabs[key].btn.className = activeClass;
+          tabs[key].view.classList.remove("hidden");
+        } else {
+          tabs[key].btn.className = inactiveClass;
+          tabs[key].view.classList.add("hidden");
+        }
       });
+
+      if (tabName === "date") {
+        renderDateDetail(selectedDateIndex);
+      } else if (tabName === "academic") {
+        renderAcademicSection();
+      }
     }
 
-    function renderFullChart(filterDate) {
-      const container = document.getElementById("full-chart-container");
-      container.innerHTML = "";
+    function populateTeacherControls(filterText = "") {
+      const select = document.getElementById("teacher-select");
+      const chipsContainer = document.getElementById("teacher-chips");
+      const countLabel = document.getElementById("teacher-count-label");
+      const query = filterText.trim().toUpperCase();
 
-      const daysToShow = filterDate === "ALL" ? SCHEDULE : SCHEDULE.filter(s => s.date === filterDate);
+      const filtered = query
+        ? ALL_TEACHERS.filter(t => t.includes(query))
+        : ALL_TEACHERS;
 
-      daysToShow.forEach(dayObj => {
-        const card = document.createElement("div");
-        card.className = "print-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden";
+      select.innerHTML = `<option value="">-- Choose Your Initials (${filtered.length} Available) --</option>`;
+      filtered.forEach(teacher => {
+        const opt = document.createElement("option");
+        opt.value = teacher;
+        opt.textContent = teacher;
+        if (teacher === selectedTeacher) opt.selected = true;
+        select.appendChild(opt);
+      });
 
-        let roomsGridHtml = "";
-        ROOMS.forEach(r => {
-          const assigned = dayObj.rooms[r] || "-";
-          const isHighlighted = currentTeacher && assigned.split("+").map(normalizeTeacher).includes(currentTeacher);
-          roomsGridHtml += `
-            <div class="border rounded-xl p-2 text-center ${isHighlighted ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 border-slate-200"}">
-              <div class="text-[10px] font-semibold ${isHighlighted ? "text-indigo-200" : "text-slate-500"}">Room ${r}</div>
-              <div class="text-xs font-extrabold mt-0.5 ${isHighlighted ? "text-white" : "text-slate-800"}">${assigned}</div>
-            </div>
+      countLabel.textContent = `${filtered.length} Teacher${filtered.length === 1 ? "" : "s"}`;
+      if (filtered.length === 0) {
+        chipsContainer.innerHTML = `<span class="text-xs text-rose-500 font-medium py-1">No matching initials found for "${filterText}".</span>`;
+      } else {
+        chipsContainer.innerHTML = filtered.map(teacher => {
+          const isSelected = teacher === selectedTeacher;
+          return `
+            <button
+              type="button"
+              onclick="selectTeacherFromChip('${teacher}')"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                isSelected
+                  ? "bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-300"
+                  : "bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200/80"
+              }"
+            >
+              ${teacher}
+            </button>
           `;
-        });
+        }).join("");
+      }
+    }
 
-        let relieversHtml = dayObj.relievers.length
-          ? dayObj.relievers.map(rel => {
-              const isHighlighted = currentTeacher && normalizeTeacher(rel.teacher) === currentTeacher;
-              return `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold border ${
-                isHighlighted ? "bg-amber-500 text-white border-amber-600" : "bg-amber-50 text-amber-900 border-amber-200"
-              }">${rel.teacher} <span class="font-normal opacity-80">(${rel.covers.join(", ")})</span></span>`;
-            }).join(" ")
-          : `<span class="text-xs text-slate-400 italic">No Reliever Assigned</span>`;
+    function selectTeacherFromChip(initials) {
+      document.getElementById("teacher-select").value = initials;
+      handleTeacherChange(initials);
+    }
 
-        let reserveHtml = dayObj.reserve.map(res => {
-          const isHighlighted = currentTeacher && normalizeTeacher(res) === currentTeacher;
-          return `<span class="inline-block px-2 py-0.5 rounded text-xs font-semibold ${
-            isHighlighted ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"
-          }">${res}</span>`;
-        }).join(" ");
+    function clearSearch() {
+      const searchInput = document.getElementById("teacher-search");
+      searchInput.value = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      populateTeacherControls("");
+      searchInput.focus();
+    }
 
-        card.innerHTML = `
-          <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
-            <span class="font-bold text-sm">${dayObj.date} &bull; ${dayObj.day}</span>
-            <span class="text-xs text-slate-300">11:30 AM – 02:30 PM</span>
+    function handleTeacherChange(initials) {
+      selectedTeacher = initials;
+      const savedBadge = document.getElementById("saved-badge");
+      const emptyState = document.getElementById("teacher-empty-state");
+      const dashboard = document.getElementById("teacher-dashboard");
+      const helpBox = document.getElementById("duty-reminder-help");
+      if (helpBox) helpBox.classList.add("hidden");
+
+      try {
+        if (initials) {
+          localStorage.setItem(STORAGE_KEY, initials);
+          savedBadge.classList.remove("hidden");
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          savedBadge.classList.add("hidden");
+        }
+      } catch (e) {}
+
+      populateTeacherControls(document.getElementById("teacher-search").value);
+
+      if (!initials) {
+        emptyState.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      document.getElementById("selected-teacher-title").textContent = initials;
+
+      renderUpcomingBanner(initials);
+      renderTeacherCards();
+    }
+
+    function getTeacherDutyForDay(teacher, dayObj) {
+      const assignedRooms = [];
+      ROOM_ORDER.forEach(roomNo => {
+        if (dayObj.rooms[roomNo] && dayObj.rooms[roomNo].includes(teacher)) {
+          assignedRooms.push(roomNo);
+        }
+      });
+
+      const relieverAssignments = dayObj.relievers.filter(r => r.teacher === teacher);
+      const isReserve = dayObj.reserve.includes(teacher);
+
+      return {
+        assignedRooms,
+        relieverAssignments,
+        isReserve,
+        hasAnyDuty: assignedRooms.length > 0 || relieverAssignments.length > 0 || isReserve
+      };
+    }
+
+    function getTodayIso() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function renderUpcomingBanner(teacher) {
+      const banner = document.getElementById("upcoming-banner");
+      const todayIso = getTodayIso();
+
+      let targetDay = DUTY_SCHEDULE.find(d => d.isoDate === todayIso);
+      let isToday = true;
+
+      if (!targetDay) {
+        isToday = false;
+        targetDay = DUTY_SCHEDULE.find(d => d.isoDate > todayIso);
+      }
+
+      if (!targetDay) {
+        banner.className = "rounded-2xl p-4 sm:p-5 border bg-slate-100 border-slate-200 text-slate-700";
+        banner.innerHTML = `
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-200 flex items-center justify-center text-slate-600 shrink-0 font-bold">✓</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Evaluation Status</div>
+                <div class="text-sm sm:text-base font-bold text-slate-800">All 3rd Summative Evaluation duty dates have concluded.</div>
+              </div>
+            </div>
+            <button onclick="switchTab('academic')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-all">
+              View Academic Schedule →
+            </button>
           </div>
-          <div class="p-4 space-y-3">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Room Invigilation</p>
-              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">${roomsGridHtml}</div>
+        `;
+        return;
+      }
+
+      const duty = getTeacherDutyForDay(teacher, targetDay);
+      const labelPrefix = isToday ? "TODAY'S DUTY (আজকের ডিউটি)" : "NEXT EXAM DAY (পরবর্তী পরীক্ষার দিন)";
+
+      if (duty.hasAnyDuty) {
+        const parts = [];
+        if (duty.assignedRooms.length > 0) {
+          parts.push(`Room Invigilation: <strong class="underline decoration-2">Room ${duty.assignedRooms.join(", ")}</strong>`);
+        }
+        if (duty.relieverAssignments.length > 0) {
+          const cov = duty.relieverAssignments.map(r => `Rooms ${r.covers.join(", ")}`).join(" & ");
+          parts.push(`Reliever (40m): <strong>${cov}</strong>`);
+        }
+        if (duty.isReserve) {
+          parts.push(`<strong>Reserve / Q. Setter</strong>`);
+        }
+
+        banner.className = "rounded-2xl p-4 sm:p-5 border bg-gradient-to-r from-amber-50 to-orange-50 border-amber-300 shadow-sm";
+        banner.innerHTML = `
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
             </div>
-            <div class="pt-2 border-t border-slate-100">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Reliever Duty (40 Mins)</p>
-              <div class="flex flex-wrap gap-1.5">${relieversHtml}</div>
-            </div>
-            <div class="pt-2 border-t border-slate-100">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Reserve / Q. Setter</p>
-              <div class="flex flex-wrap gap-1">${reserveHtml}</div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-900">
+                  ${labelPrefix}
+                </span>
+                <span class="text-xs font-bold text-slate-700">${targetDay.date} (${targetDay.day})</span>
+              </div>
+              <div class="text-sm sm:text-base text-slate-900 mt-1.5 leading-relaxed">
+                <span class="font-bold text-indigo-900">${teacher}</span> — ${parts.join(" &nbsp;•&nbsp; ")}
+              </div>
+              <div class="text-xs text-slate-600 mt-1">Reporting Time: <strong>11:30 AM</strong></div>
             </div>
           </div>
         `;
-        container.appendChild(card);
-      });
+      } else {
+        banner.className = "rounded-2xl p-4 sm:p-5 border bg-emerald-50/80 border-emerald-200 shadow-sm";
+        banner.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-900">
+                  ${labelPrefix}
+                </span>
+                <span class="text-xs font-bold text-slate-700">${targetDay.date} (${targetDay.day})</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-emerald-950 mt-1">
+                No Invigilation Duty assigned to <span class="underline">${teacher}</span> on ${targetDay.date}.
+              </div>
+            </div>
+          </div>
+        `;
+      }
     }
 
-    init();
+    function renderTeacherCards() {
+      if (!selectedTeacher) return;
+
+      const listContainer = document.getElementById("duty-cards-list");
+      const hideFreeDays = document.getElementById("only-duty-toggle").checked;
+
+      let roomCount = 0;
+      let relieverCount = 0;
+      let reserveCount = 0;
+
+      const cardsHtml = [];
+
+      DUTY_SCHEDULE.forEach(dayObj => {
+        const duty = getTeacherDutyForDay(selectedTeacher, dayObj);
+
+        if (duty.assignedRooms.length > 0) roomCount += duty.assignedRooms.length;
+        if (duty.relieverAssignments.length > 0) relieverCount += duty.relieverAssignments.length;
+        if (duty.isReserve) reserveCount += 1;
+
+        if (hideFreeDays && !duty.hasAnyDuty) return;
+
+        let badgesHtml = "";
+        let detailsHtml = "";
+
+        if (!duty.hasAnyDuty) {
+          badgesHtml = `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-500 border border-slate-200">
+              No Duty / Free
+            </span>
+          `;
+        } else {
+          const badgeList = [];
+          const detailLines = [];
+
+          if (duty.assignedRooms.length > 0) {
+            duty.assignedRooms.forEach(roomNo => {
+              const coTeachers = (dayObj.rooms[roomNo] || []).filter(t => t !== selectedTeacher);
+              badgeList.push(`
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-xs">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                  Room ${roomNo}
+                </span>
+              `);
+              if (coTeachers.length > 0) {
+                detailLines.push(`
+                  <div class="text-xs text-blue-900 bg-blue-50/70 px-3 py-1.5 rounded-lg border border-blue-100 flex items-center gap-1.5">
+                    <span class="font-semibold">Co-Invigilator in Room ${roomNo}:</span>
+                    <span class="font-bold">${coTeachers.join(", ")}</span>
+                  </div>
+                `);
+              }
+            });
+          }
+
+          if (duty.relieverAssignments.length > 0) {
+            duty.relieverAssignments.forEach(rel => {
+              badgeList.push(`
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-500 text-white shadow-xs">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  Reliever (40m)
+                </span>
+              `);
+              detailLines.push(`
+                <div class="text-xs text-amber-950 bg-amber-50 px-3 py-2 rounded-lg border border-amber-200/80 flex flex-wrap items-center gap-1.5">
+                  <span class="font-semibold">Covers Rooms:</span>
+                  ${rel.covers.map(r => `<span class="px-2 py-0.5 bg-white border border-amber-300 rounded font-extrabold text-amber-900">${r}</span>`).join("")}
+                  <span class="text-amber-700 ml-auto font-medium">(40 Mins Duty)</span>
+                </div>
+              `);
+            });
+          }
+
+          if (duty.isReserve) {
+            badgeList.push(`
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-purple-600 text-white shadow-xs">
+                Reserve / Q. Setter
+              </span>
+            `);
+            if (duty.assignedRooms.length === 0 && duty.relieverAssignments.length === 0) {
+              detailLines.push(`
+                <div class="text-xs text-purple-900 bg-purple-50/70 px-3 py-1.5 rounded-lg border border-purple-100">
+                  Report to Exam Control Room at <strong>11:30 AM</strong> for Reserve / Question Setter duty.
+                </div>
+              `);
+            }
+          }
+
+          badgesHtml = `<div class="flex flex-wrap items-center gap-2">${badgeList.join("")}</div>`;
+          detailsHtml = detailLines.length > 0 ? `<div class="mt-2.5 space-y-1.5">${detailLines.join("")}</div>` : "";
+        }
+
+        cardsHtml.push(`
+          <div class="rounded-2xl p-4 border transition-all print-shadow-none ${
+            duty.hasAnyDuty
+              ? "bg-white border-slate-200/90 shadow-xs"
+              : "bg-slate-50/70 border-slate-200/60 opacity-80"
+          }">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl flex flex-col items-center justify-center shrink-0 font-extrabold border ${
+                  duty.hasAnyDuty
+                    ? "bg-indigo-50 text-indigo-900 border-indigo-200"
+                    : "bg-slate-100 text-slate-500 border-slate-200"
+                }">
+                  <span class="text-sm leading-none">${dayObj.date.split(".")[0]}</span>
+                  <span class="text-[10px] uppercase tracking-wider mt-0.5 opacity-80">${dayObj.date.split(".")[1] === "11" ? "NOV" : "DEC"}</span>
+                </div>
+                <div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-900">${dayObj.date}</div>
+                  <div class="text-xs font-semibold text-slate-500 tracking-wide">${dayObj.day}</div>
+                </div>
+              </div>
+              <div>
+                ${badgesHtml}
+              </div>
+            </div>
+            ${detailsHtml}
+          </div>
+        `);
+      });
+
+      document.getElementById("stat-room").textContent = roomCount;
+      document.getElementById("stat-reliever").textContent = relieverCount;
+      document.getElementById("stat-reserve").textContent = reserveCount;
+
+      if (cardsHtml.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-sm text-slate-500">
+            No duties found with the current filter.
+          </div>
+        `;
+      } else {
+        listContainer.innerHTML = cardsHtml.join("");
+      }
+    }
+
+    function generateShareText(teacher) {
+      const lines = [
+        `*MANSUKA L. N. HIGH SCHOOL (H.S.)*`,
+        `3rd Summative Evaluation – 2026`,
+        `Invigilator Duty Chart: *${teacher}*`,
+        `Time: 11:30 AM – 02:30 PM`,
+        `------------------------------`
+      ];
+
+      DUTY_SCHEDULE.forEach(dayObj => {
+        const duty = getTeacherDutyForDay(teacher, dayObj);
+        if (!duty.hasAnyDuty) return;
+
+        const roles = [];
+        if (duty.assignedRooms.length > 0) {
+          roles.push(`Room ${duty.assignedRooms.join(", ")}`);
+        }
+        if (duty.relieverAssignments.length > 0) {
+          duty.relieverAssignments.forEach(r => {
+            roles.push(`Reliever [Rooms: ${r.covers.join(", ")}]`);
+          });
+        }
+        if (duty.isReserve) {
+          roles.push(`Reserve / Q. Setter`);
+        }
+
+        lines.push(`📅 *${dayObj.date}* (${dayObj.day.slice(0, 3)}): ${roles.join(" + ")}`);
+      });
+
+      lines.push(`------------------------------`);
+      lines.push(`_All Reliever Duty Time: 40 Mins_`);
+      return lines.join(NL);
+    }
+
+    function shareOnWhatsApp() {
+      if (!selectedTeacher) return;
+      const text = generateShareText(selectedTeacher);
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMessage);
+      } catch (err) {
+        showToast("Unable to copy automatically.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyTeacherSchedule() {
+      if (!selectedTeacher) return;
+      const text = generateShareText(selectedTeacher).replace(/\*/g, "").replace(/_/g, "");
+      copyTextToClipboard(text, `Duty schedule for ${selectedTeacher} copied!`);
+    }
+
+    // =========================================================
+    // DATE-WISE FULL CHART LOGIC
+    // =========================================================
+    function initDatePills() {
+      const container = document.getElementById("date-pills");
+      container.innerHTML = DUTY_SCHEDULE.map((d, idx) => `
+        <button
+          type="button"
+          id="date-pill-${idx}"
+          onclick="selectDateTab(${idx})"
+          class="shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all ${
+            idx === selectedDateIndex
+              ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+              : "bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200"
+          }"
+        >
+          <div class="text-xs font-extrabold">${d.date}</div>
+          <div class="text-[10px] font-medium opacity-85">${d.day.slice(0, 3)}</div>
+        </button>
+      `).join("");
+    }
+
+    function selectDateTab(idx) {
+      selectedDateIndex = idx;
+      initDatePills();
+      renderDateDetail(idx);
+    }
+
+    function renderDateDetail(idx) {
+      const dayObj = DUTY_SCHEDULE[idx];
+      const container = document.getElementById("date-detail-container");
+
+      const roomCards = ROOM_ORDER.map(roomNo => {
+        const teachers = dayObj.rooms[roomNo] || [];
+        return `
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase">Room <strong class="text-sm text-indigo-950 ml-0.5">${roomNo}</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm font-extrabold text-slate-900 shadow-2xs">
+              ${teachers.join(" + ")}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      const relieverHtml = dayObj.relievers.length > 0
+        ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${dayObj.relievers.map(r => `
+              <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-semibold text-amber-800">Reliever (40m)</div>
+                  <div class="text-sm font-extrabold text-amber-950">${r.teacher}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] font-semibold text-amber-700 uppercase">Covers Rooms</div>
+                  <div class="text-xs font-bold text-slate-900 mt-0.5">${r.covers.join(", ")}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>`
+        : `<div class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            No separate Reliever duty assigned on ${dayObj.date} (Blank in official chart).
+          </div>`;
+
+      const reserveHtml = `
+        <div class="flex flex-wrap gap-1.5">
+          ${dayObj.reserve.map(t => `
+            <span class="px-2.5 py-1 rounded-lg bg-purple-50 border border-purple-200 text-purple-950 text-xs font-bold">
+              ${t}
+            </span>
+          `).join("")}
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-5 print-shadow-none">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Date-wise Master Chart</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${dayObj.date} — ${dayObj.day}</h3>
+            </div>
+            <span class="text-xs font-semibold bg-indigo-50 text-indigo-800 px-3 py-1 rounded-lg border border-indigo-100">
+              11:30 AM – 02:30 PM
+            </span>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+              Room Invigilators (15 Rooms)
+            </h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+              ${roomCards}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2.5">
+              Reliever Duty (40 Minutes)
+            </h4>
+            ${relieverHtml}
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-purple-700 mb-2.5">
+              Reserve / Q. Setter (${dayObj.reserve.length} Teachers)
+            </h4>
+            ${reserveHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // ACADEMIC CALENDAR VIEW LOGIC
+    // =========================================================
+    function getCategoryBadgeStyle(category) {
+      switch (category) {
+        case "ADMISSION":
+          return {
+            pill: "bg-emerald-100 text-emerald-900 border-emerald-200",
+            box: "bg-emerald-50 text-emerald-900 border-emerald-200"
+          };
+        case "EVALUATION":
+          return {
+            pill: "bg-blue-100 text-blue-900 border-blue-200",
+            box: "bg-blue-50 text-blue-900 border-blue-200"
+          };
+        case "PORTAL":
+          return {
+            pill: "bg-amber-100 text-amber-900 border-amber-200",
+            box: "bg-amber-50 text-amber-900 border-amber-200"
+          };
+        case "SEMINAR":
+          return {
+            pill: "bg-purple-100 text-purple-900 border-purple-200",
+            box: "bg-purple-50 text-purple-900 border-purple-200"
+          };
+        default:
+          return {
+            pill: "bg-slate-100 text-slate-800 border-slate-200",
+            box: "bg-indigo-50 text-indigo-900 border-indigo-200"
+          };
+      }
+    }
+
+    function filterAcademic(category) {
+      selectedAcademicCategory = category;
+      document.querySelectorAll(".acad-filter-btn").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-cat") === category;
+        btn.className = isCurrent
+          ? "acad-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition-all"
+          : "acad-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 border border-slate-200 transition-all";
+      });
+      renderAcademicSection();
+    }
+
+    function renderAcademicSection() {
+      const todayIso = getTodayIso();
+      const bannerEl = document.getElementById("academic-upcoming-banner");
+      const listEl = document.getElementById("academic-events-list");
+
+      const activeOrNext = ACADEMIC_EVENTS.find(ev => todayIso >= ev.startIso && todayIso <= ev.endIso)
+        || ACADEMIC_EVENTS.find(ev => ev.startIso > todayIso);
+
+      if (activeOrNext) {
+        const isOngoing = todayIso >= activeOrNext.startIso && todayIso <= activeOrNext.endIso;
+        bannerEl.innerHTML = `
+          <div class="rounded-2xl p-4 sm:p-5 border bg-gradient-to-r from-indigo-50 to-blue-50 border-indigo-200 shadow-sm">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white">
+                    ${isOngoing ? "ONGOING / TODAY (চলমান)" : "NEXT ACADEMIC EVENT (পরবর্তী সূচি)"}
+                  </span>
+                  <span class="text-xs font-bold text-indigo-950">${activeOrNext.dateLabel}</span>
+                </div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">${activeOrNext.title}</div>
+                <div class="text-xs sm:text-sm font-bengali font-medium text-slate-700 mt-0.5">${activeOrNext.titleBn}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        bannerEl.innerHTML = "";
+      }
+
+      const filteredEvents = selectedAcademicCategory === "ALL"
+        ? ACADEMIC_EVENTS
+        : ACADEMIC_EVENTS.filter(ev => ev.category === selectedAcademicCategory);
+
+      listEl.innerHTML = filteredEvents.map(ev => {
+        const styles = getCategoryBadgeStyle(ev.category);
+        const isCurrent = todayIso >= ev.startIso && todayIso <= ev.endIso;
+        const isPast = todayIso > ev.endIso;
+
+        return `
+          <div class="rounded-2xl p-4 sm:p-5 border transition-all print-shadow-none ${
+            isCurrent
+              ? "bg-white border-indigo-400 ring-2 ring-indigo-100 shadow-sm"
+              : isPast
+                ? "bg-slate-50/80 border-slate-200/70 opacity-75"
+                : "bg-white border-slate-200/90 shadow-xs"
+          }">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="flex items-start gap-3.5">
+                <div class="min-w-[64px] px-2 py-2.5 rounded-xl flex flex-col items-center justify-center shrink-0 font-extrabold border ${styles.box}">
+                  <span class="text-xs sm:text-sm leading-tight text-center">${ev.dayBadge}</span>
+                  <span class="text-[10px] uppercase tracking-wider mt-0.5 opacity-80">${ev.monthBadge}</span>
+                </div>
+
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-extrabold text-slate-500">${ev.dateLabel}</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${styles.pill}">
+                      ${ev.categoryLabel}
+                    </span>
+                    ${isCurrent ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-600 text-white uppercase">Active Now</span>` : ""}
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                    ${ev.title}
+                  </h3>
+                  <p class="text-sm font-bengali font-semibold text-indigo-950">
+                    ${ev.titleBn}
+                  </p>
+                  <ul class="pt-1 space-y-1">
+                    ${ev.details.map(line => `
+                      <li class="text-xs sm:text-sm font-bengali text-slate-600 flex items-start gap-1.5">
+                        <span class="text-indigo-500 font-bold mt-0.5">•</span>
+                        <span>${line}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function generateAcademicShareText() {
+      const lines = [
+        `*MANSUKA L. N. HIGH SCHOOL (H.S.)*`,
+        `Academic Schedule (December 2026)`,
+        `------------------------------`
+      ];
+      ACADEMIC_EVENTS.forEach(ev => {
+        lines.push(`📅 *${ev.dateLabel}*: ${ev.title} (${ev.titleBn})`);
+      });
+      lines.push(`------------------------------`);
+      return lines.join(NL);
+    }
+
+    function shareAcademicWhatsApp() {
+      const text = generateAcademicShareText();
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function copyAcademicSchedule() {
+      const text = generateAcademicShareText().replace(/\*/g, "");
+      copyTextToClipboard(text, "Academic Calendar copied to clipboard!");
+    }
+
+    // Initialize Application on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      setupDynamicPwaManifest();
+      extractUniqueTeachers();
+      populateTeacherControls("");
+      initDatePills();
+      renderAcademicSection();
+
+      const searchInput = document.getElementById("teacher-search");
+      const clearBtn = document.getElementById("clear-search-btn");
+
+      searchInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        if (val.trim().length > 0) {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
+        populateTeacherControls(val);
+
+        const upper = val.trim().toUpperCase();
+        if (ALL_TEACHERS.includes(upper)) {
+          document.getElementById("teacher-select").value = upper;
+          handleTeacherChange(upper);
+        }
+      });
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && ALL_TEACHERS.includes(saved)) {
+          document.getElementById("teacher-select").value = saved;
+          handleTeacherChange(saved);
+        }
+      } catch (e) {}
+    });
   </script>
 </body>
 </html>
